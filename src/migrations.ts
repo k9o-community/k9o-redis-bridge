@@ -1,11 +1,11 @@
 /**
- * redis-bridge — K9O-stack-side bridge-state migration helpers.
+ * redis-bridge — Kilimanjaro-stack-side bridge-state migration helpers.
  *
  * All Pattern I bridges consume the canonical 5-table bridge-state schema
  * from the MigrationDdl module in src/shared. Each bridge re-exports the emission
  * helpers for operator-side migration tooling consumption.
  *
- * Operators run `getCanonicalBridgeStateDdlUp()` against the K9O Postgres
+ * Operators run `getCanonicalBridgeStateDdlUp()` against the Kilimanjaro Postgres
  * instance (where bridge state lives) once per Bridge install; reverse via
  * `getCanonicalBridgeStateDdlDown()` on uninstall.
  */
@@ -36,7 +36,7 @@ export {
 };
 
 /**
- * getCanonicalBridgeStateDdlUp — emit complete UP migration for K9O-stack-side
+ * getCanonicalBridgeStateDdlUp — emit complete UP migration for Kilimanjaro-stack-side
  * bridge-state tables (defaults to Postgres-compatible emitter).
  */
 export function getCanonicalBridgeStateDdlUp(emitter: DdlEmitter = new PostgresDdlEmitter()): string {

@@ -1,6 +1,6 @@
 # Redis Bridge API reference
 
-For operators and integrators. The extension declares two surfaces and three grants. It exposes no function, route, webhook, table, schedule, setting or event, and it defines no error code of its own.
+For operators and integrators. The extension declares two data surfaces and three grants, listed here. It exposes no function, route, webhook, table, schedule, setting or event, and it defines no error code of its own, so the sections for those are omitted.
 
 ## Contents
 
@@ -8,18 +8,18 @@ For operators and integrators. The extension declares two surfaces and three gra
 
 ## 1. Surfaces and grants
 
-### Surfaces
+| Surface | Value |
+|---|---|
+| `analytics_write` | target `install-bound`, source vendor `redis` |
+| `analytics_read` | target `install-bound`, sink vendor `redis` |
+| `console`, `runtime_api`, `background_logic` | `null` |
 
-| Surface | Value | Meaning |
-|---|---|---|
-| `analytics_write` | target `install-bound`, source vendor `redis` | Redis is the source: data comes from Redis into a dataset. |
-| `analytics_read` | target `install-bound`, sink vendor `redis` | Redis is the sink: a dataset goes out to Redis. |
-| `console`, `runtime_api`, `background_logic` | `null` | None. |
+The surface names `analytics_write` and `analytics_read` are the identifiers the manifest uses. `analytics_write` declares Redis as a source, and `analytics_read` declares Redis as a sink.
 
-### Grants
+| Grant | Qualifier |
+|---|---|
+| `databridge` `write_analytics` | `*` |
+| `databridge` `read_analytics` | `*` |
+| `egress` `fetch` | `@binding` |
 
-| Grant | Qualifier | Meaning |
-|---|---|---|
-| `databridge` `write_analytics` | `*` | Lets the `analytics_write` surface write into a dataset. |
-| `databridge` `read_analytics` | `*` | Lets the `analytics_read` surface read a dataset. |
-| `egress` `fetch` | `@binding` | Lets the bridge reach the host in the install's binding, and no other host. |
+The `egress` grant on `@binding` covers the host in the install's binding and no other host.
